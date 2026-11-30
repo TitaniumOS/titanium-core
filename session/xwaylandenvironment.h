@@ -19,9 +19,9 @@ public:
 
 private:
     void check();
-    cutefish::base::file::TemporaryDirectory m_directory;
-    cutefish::base::FileWatch m_watch;
-    cutefish::base::Timer m_timeout;
+    titanium::base::file::TemporaryDirectory m_directory;
+    titanium::base::FileWatch m_watch;
+    titanium::base::Timer m_timeout;
     bool m_waiting = false;
     bool m_available = false;
 };

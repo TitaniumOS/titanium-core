@@ -1,5 +1,5 @@
-project(cutefish-appruntime)
-set(TARGET cutefish-appruntime)
+project(titanium-appruntime)
+set(TARGET titanium-appruntime)
 
 pkg_check_modules(Systemd REQUIRED IMPORTED_TARGET libsystemd)
 
@@ -15,8 +15,8 @@ set(SOURCES
 
 add_executable(${TARGET} ${SOURCES})
 target_link_libraries(${TARGET}
-    cutefish-core-common
-    Cutefish::ToolkitBase
+    titanium-core-common
+    Titanium::ToolkitBase
     PkgConfig::Systemd
 )
 

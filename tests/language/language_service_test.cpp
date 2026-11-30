@@ -19,9 +19,9 @@
 #include "locale/language.h"
 #include "support/wait.h"
 
-using namespace cutefish::base;
+using namespace titanium::base;
 using namespace std::chrono_literals;
-namespace language = cutefish::core::language;
+namespace language = titanium::core::language;
 
 namespace {
 

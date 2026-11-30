@@ -1,10 +1,10 @@
 # Core
 
-The Cutefish session, system services and their helpers.
+The Titanium session, system services and their helpers.
 
 ## Dependencies
 
-cutefish-toolkit, the display client of cutefish-framework, libsystemd, ICU,
+titanium-toolkit, the display client of titanium-framework, libsystemd, ICU,
 Fontconfig, Wayland development libraries and wayland-protocols (>= 1.39).
 The screen recorder also needs FFmpeg, libva, libdrm, GBM and PipeWire; the
 tests need GoogleTest.
@@ -24,8 +24,8 @@ make
 sudo make install
 ```
 
-Install `cutefish-compositor` and `cutefish-filemanager` as well, then select
-`Cutefish (Wayland)` in the display manager.
+Install `titanium-compositor` and `titanium-filemanager` as well, then select
+`Titanium (Wayland)` in the display manager.
 
 ## License
 

@@ -1,5 +1,5 @@
-project(cutefish-session)
-set(TARGET cutefish-session)
+project(titanium-session)
+set(TARGET titanium-session)
 
 pkg_check_modules(Systemd REQUIRED IMPORTED_TARGET libsystemd)
 
@@ -20,14 +20,14 @@ set(SOURCES
 
 add_executable(${TARGET} ${SOURCES})
 target_link_libraries(${TARGET}
-        cutefish-core-common
-        Cutefish::ToolkitBase
+        titanium-core-common
+        Titanium::ToolkitBase
         PkgConfig::Systemd
 )
 
 install(TARGETS ${TARGET} DESTINATION ${CMAKE_INSTALL_BINDIR})
-install(PROGRAMS cutefish-wayland-session DESTINATION ${CMAKE_INSTALL_BINDIR})
+install(PROGRAMS titanium-wayland-session DESTINATION ${CMAKE_INSTALL_BINDIR})
 install(FILES document-portal-stop.conf
         DESTINATION /usr/lib/systemd/user/xdg-document-portal.service.d
-        RENAME cutefish-session.conf)
-install(FILES cutefish-mimeapps.list DESTINATION ${CMAKE_INSTALL_DATAROOTDIR}/applications)
+        RENAME titanium-session.conf)
+install(FILES titanium-mimeapps.list DESTINATION ${CMAKE_INSTALL_DATAROOTDIR}/applications)

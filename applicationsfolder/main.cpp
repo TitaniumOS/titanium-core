@@ -12,14 +12,14 @@ int main(int argc, char *argv[])
     (void)argc;
     (void)argv;
 
-    cutefish::base::EventLoop loop;
-    static const cutefish::base::LogCategory log("cutefish.applicationsfolder");
+    titanium::base::EventLoop loop;
+    static const titanium::base::LogCategory log("titanium.applicationsfolder");
 
     ApplicationsFolderService service;
 
-    cutefish::base::dbus::Connection *bus = cutefish::base::dbus::Connection::system(&loop);
-    if (!bus || !service.exportTo(bus) || !bus->requestName("org.cutefish.ApplicationsFolder")) {
-        CF_WARNING(log) << "cutefish-applications-folder: cannot register on the system bus";
+    titanium::base::dbus::Connection *bus = titanium::base::dbus::Connection::system(&loop);
+    if (!bus || !service.exportTo(bus) || !bus->requestName("org.titanium.ApplicationsFolder")) {
+        CF_WARNING(log) << "titanium-applications-folder: cannot register on the system bus";
         return 1;
     }
 
