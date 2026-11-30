@@ -153,7 +153,17 @@ void ProcessManager::start()
         stopShellAndDaemons();
         base::EventLoop::current()->quit(code);
     };
-    m_compositorProcess->start(kCompositor, m_waylandSocket, m_controlSocket, 15000,
+    // The compositor confirms startup over the ready pipe once its displays
+    // are up, which on machines without GPU acceleration (software
+    // rendering, first-boot caches) takes well over the upstream 15 s
+    // before the compositor is fully up; a session whose compositor is
+    // still starting was ended with "Compositor startup timed out". The
+    // budget matches titanium-dm's 150 s session-takeover budget: a
+    // session that kills its still-starting compositor before the display
+    // manager gave up on it falls back to the login screen, which the live
+    // medium must not. A compositor that crashes is caught by the exit
+    // path, so a longer wait costs nothing on fast machines.
+    m_compositorProcess->start(kCompositor, m_waylandSocket, m_controlSocket, 150000,
                                m_xwaylandEnvironment->readinessFile());
 }
 
