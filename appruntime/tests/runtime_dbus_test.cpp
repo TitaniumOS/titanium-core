@@ -193,7 +193,7 @@ TEST_F(RuntimeTest, quitAllStopsEveryApplicationScope)
     runtime().call("quitAll");
     ASSERT_TRUE(runUntil([&] { return stopped.size() == 2; }, 5000));
     std::sort(stopped.begin(), stopped.end());
-    EXPECT_EQ(stopped, (std::vector<std::string> {"app-titanium-sleeper-123.scope", "app-org.example.Browser-456.scope"}));
+    EXPECT_EQ(stopped, (std::vector<std::string> {"app-org.example.Browser-456.scope", "app-titanium-sleeper-123.scope"}));
 }
 
 TEST_F(RuntimeTest, refusesWhatItCannotStart)
