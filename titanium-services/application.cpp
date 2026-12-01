@@ -121,17 +121,13 @@ Application::~Application()
 
 void Application::applyTheme()
 {
-    // The accents, in the order of the setting's index.
-    static const ui::Color accents[] = {
-        ui::accent::blue, ui::accent::red, ui::accent::green, ui::accent::purple,
-        ui::accent::pink, ui::accent::orange, ui::accent::grey,
-    };
-
     ThemeManager &appearance = *m_themeManager;
     ui::Theme theme = appearance.isDarkMode() ? ui::Theme::dark() : ui::Theme::light();
     const int accent = appearance.accentColor();
-    if (accent >= 0 && accent < int(std::size(accents)))
-        theme.highlight = accents[accent];
+    // The accent carries its own readable ink; Titanium Silver in the dark
+    // appearance is light and takes dark ink.
+    theme.highlight = ui::accent::entry(accent).color(appearance.isDarkMode());
+    theme.highlightedText = ui::accent::entry(accent).foreground(appearance.isDarkMode());
     if (appearance.systemFontPointSize() > 0)
         theme.fontPointSize = appearance.systemFontPointSize();
     theme.fontFamily = appearance.systemFont();

@@ -12,6 +12,7 @@
 
 #include "common/language_environment.h"
 #include "titanium/powerprofiles/power_profiles.h"
+#include "ui/theme.h"
 
 using namespace titanium::base;
 
@@ -49,7 +50,7 @@ ThemeManager::ThemeManager(Settings &settings, dbus::Connection *session, dbus::
     m_continuousCorners = m_settings.boolValue("Appearance/ContinuousCorners", true);
     m_reduceTransparency = m_settings.boolValue("Appearance/ReduceTransparency", false);
     m_coloredWindowControls = m_settings.boolValue("Appearance/ColoredWindowControls", false);
-    m_accentColor = int(m_settings.intValue("Appearance/AccentColor", 0));
+    m_accentColor = int(m_settings.intValue("Appearance/AccentColor", titanium::ui::accent::silver));
     m_cursorTheme = m_settings.stringValue("Appearance/CursorTheme", "default");
     m_cursorSize = int(m_settings.intValue("Appearance/CursorSize", 24));
     m_iconTheme = m_settings.stringValue("Appearance/IconTheme", "Titanium");
